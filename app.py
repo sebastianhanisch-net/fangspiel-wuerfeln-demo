@@ -70,6 +70,19 @@ Weiter unten folgen eine Partie zum Abspielen, **Wo die Annahmen enden** und die
 """
 )
 
+# erklaerseite:einfach:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/fangen-wuerfeln-erklaert.json, nicht von Hand ändern)
+with st.expander("💬 In einfachen Worten"):
+    st.markdown(
+        """
+Ein Jäger sucht jemanden, den er nicht sieht, der ihn aber sieht. Hat der Jäger einen festen Plan und kennt der Gesuchte diesen Plan, kann der Gesuchte in manchen verzweigten Netzen ausweichen: Während der Jäger in einem Zweig steckt, wechselt der Gesuchte in einen schon durchsuchten. Würfelt der Jäger jedoch, weiß der Gesuchte nicht, wohin er ausweichen soll. Geht der Jäger etwa jede Runde zufällig zu einem Nachbarort, wird der Gesuchte in einem Netz ohne Rundweg, bei beliebig viel Zeit, so gut wie sicher erwischt.
+
+Das hat einen Preis: Eine Frist gibt es nicht, nur einen Mittelwert. Und es hängt an der Art zu würfeln: Auf Netzen mit Rundwegen kann eine sonst gute Regel versagen.
+
+[Ausführlich und verständlich erklärt, mit Fachteil](https://sebastianhanisch.net/fangen-wuerfeln-erklaert.html)
+        """
+    )
+# erklaerseite:einfach:end
+
 with st.expander("So funktioniert das Würfeln", expanded=True):
     st.markdown(
         """
@@ -208,6 +221,7 @@ with st.expander("🧮 Wie gerechnet wird"):
     )
 
 with st.expander("📐 Mathematische Formulierung"):
+    # erklaerseite:lesehilfe:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/fangen-wuerfeln-erklaert.json, nicht von Hand ändern)
     st.markdown(
         r"""
 **Lesehilfe.** Gegeben sind das Netz und eine Würfelregel; gesucht ist die größte erwartete Fangzeit, die der Flüchtige erzwingen kann, und daneben die Wahrscheinlichkeit, nach $t$ Runden noch frei zu sein.
@@ -221,6 +235,12 @@ with st.expander("📐 Mathematische Formulierung"):
 | $V(z, r)$ | größte erwartete Zahl der Runden bis zum Fang, wenn der Jäger am Zug ist |
 | $F_t(z, r)$ | größte Wahrscheinlichkeit, nach $t$ Runden noch frei zu sein |
 
+[Schritt für Schritt erklärt, mit Herleitung und Literatur](https://sebastianhanisch.net/fangen-wuerfeln-erklaert.html#fachleute)
+        """
+    )
+    # erklaerseite:lesehilfe:end
+    st.markdown(
+        r"""
 **Gleichung.** $V(z, r)$ ist die kleinste nichtnegative Lösung von
 
 $$V(z, r) = 1 + \sum_{z'} p(z' \mid z) \cdot [o(z') \neq r] \cdot \max_{q \in N[r] \setminus \{o(z')\}} V(z', q),$$
